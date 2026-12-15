@@ -23,7 +23,7 @@ button{padding:12px 22px;border-radius:24px;background:#ffda70;color:#173d39;bor
 <button hidden onclick="location.reload()">Retry</button>
 </section>
 </main>
-<script src="Build/Web.loader.js"></script>
+<script src="Build/Web.loader.js?v=2"></script>
 <script>
 const game=document.getElementById('game');
 const panel=document.getElementById('loading');
@@ -33,19 +33,23 @@ function fail(error){
  document.getElementById('status').textContent='The garden could not load. Check your connection and try again.';
  panel.querySelector('button').hidden=false;
 }
-async function boot(){
+async function download(prefix, size){
  const parts=await Promise.all([0,1].map(async i=>{
-   const response=await fetch('Build/part'+i+'.bin');
+   const response=await fetch('Build/'+prefix+i+'.bin?v=2');
    if(!response.ok)throw Error('Player download failed');
    return response.blob();
  }));
  const stream=new Blob(parts).stream().pipeThrough(new DecompressionStream('gzip'));
  const code=await new Response(stream).arrayBuffer();
- if(code.byteLength!==34791936)throw Error('Player incomplete');
+ if(code.byteLength!==size)throw Error('Player incomplete');
+ return code;
+}
+async function boot(){
+ const [code,data]=await Promise.all([download('part',34777341),download('garden',12481056)]);
  const url=URL.createObjectURL(new Blob([code],{type:'application/wasm'}));
  await createUnityInstance(game,{
-   dataUrl:'Build/Web.data',
-   frameworkUrl:'Build/Web.framework.js',
+   dataUrl:URL.createObjectURL(new Blob([data])),
+   frameworkUrl:'Build/Web.framework.js?v=2',
    codeUrl:url,
    streamingAssetsUrl:'StreamingAssets',
    companyName:'Butterslugs',
