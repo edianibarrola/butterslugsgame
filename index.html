@@ -19,11 +19,11 @@ button{padding:12px 22px;border-radius:24px;background:#ffda70;color:#173d39;bor
 <section id="loading">
 <h1>Butterslugs</h1>
 <progress max="1" value="0"></progress>
-<p id="status">Drag on the left. Tap right to jump, hold to glide. Open Home to compare your family.</p>
+<p id="status">Drag on the left. Tap right to jump, hold to glide. Try Sky Trails in Home.</p>
 <button hidden onclick="location.reload()">Retry</button>
 </section>
 </main>
-<script src="Build/Web.loader.js?v=6"></script>
+<script src="Build/Web.loader.js?v=7"></script>
 <script>
 const game=document.getElementById('game');
 const panel=document.getElementById('loading');
@@ -35,7 +35,7 @@ function fail(error){
 }
 async function download(prefix, size){
  const parts=await Promise.all([0,1].map(async i=>{
-   const response=await fetch('Build/'+prefix+i+'.bin?v=6');
+   const response=await fetch('Build/'+prefix+i+'.bin?v=7');
    if(!response.ok)throw Error('Player download failed');
    return response.blob();
  }));
@@ -45,11 +45,11 @@ async function download(prefix, size){
  return code;
 }
 async function boot(){
- const [code,data]=await Promise.all([download('part',34960514),download('garden',12906943)]);
+ const [code,data]=await Promise.all([download('part',34974443),download('garden',12909559)]);
  const url=URL.createObjectURL(new Blob([code],{type:'application/wasm'}));
  await createUnityInstance(game,{
    dataUrl:URL.createObjectURL(new Blob([data])),
-   frameworkUrl:'Build/Web.framework.js?v=6',
+   frameworkUrl:'Build/Web.framework.js?v=7',
    codeUrl:url,
    streamingAssetsUrl:'StreamingAssets',
    companyName:'Butterslugs',
