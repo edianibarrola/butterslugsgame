@@ -7,7 +7,7 @@
 <style>
 body{margin:0;background:#173d39;color:#fff5d9;font:600 16px system-ui;overflow:hidden}
 main{position:fixed;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);display:grid;place-items:center}
-canvas{width:100%;height:100%;position:absolute;touch-action:none;outline:none}
+canvas{width:100%;height:100%;position:absolute;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;outline:none}
 section{position:relative;text-align:center;max-width:330px;padding:20px}
 h1{font-size:2.5rem;letter-spacing:-.05em;margin:10px;color:#ffda70}
 progress{accent-color:#ffcc5b;width:100%}
@@ -19,11 +19,11 @@ button{padding:12px 22px;border-radius:24px;background:#ffda70;color:#173d39;bor
 <section id="loading">
 <h1>Butterslugs</h1>
 <progress max="1" value="0"></progress>
-<p id="status">Hold Jump to glide. Land to refill your wings.</p>
+<p id="status">Drag on the left to move. Tap on the right to jump, hold to glide.</p>
 <button hidden onclick="location.reload()">Retry</button>
 </section>
 </main>
-<script src="Build/Web.loader.js?v=2"></script>
+<script src="Build/Web.loader.js?v=3"></script>
 <script>
 const game=document.getElementById('game');
 const panel=document.getElementById('loading');
@@ -35,7 +35,7 @@ function fail(error){
 }
 async function download(prefix, size){
  const parts=await Promise.all([0,1].map(async i=>{
-   const response=await fetch('Build/'+prefix+i+'.bin?v=2');
+   const response=await fetch('Build/'+prefix+i+'.bin?v=3');
    if(!response.ok)throw Error('Player download failed');
    return response.blob();
  }));
@@ -45,11 +45,11 @@ async function download(prefix, size){
  return code;
 }
 async function boot(){
- const [code,data]=await Promise.all([download('part',34777341),download('garden',12481056)]);
+ const [code,data]=await Promise.all([download('part',34781889),download('garden',12720834)]);
  const url=URL.createObjectURL(new Blob([code],{type:'application/wasm'}));
  await createUnityInstance(game,{
    dataUrl:URL.createObjectURL(new Blob([data])),
-   frameworkUrl:'Build/Web.framework.js?v=2',
+   frameworkUrl:'Build/Web.framework.js?v=3',
    codeUrl:url,
    streamingAssetsUrl:'StreamingAssets',
    companyName:'Butterslugs',
